@@ -28,6 +28,14 @@
       <div class="field-label">Fecha</div>
       <input type="date" id="input-date" class="input">
 
+      <div class="prev-row">
+        <div>
+          <div class="field-label" style="margin:0">Horas previstas</div>
+          <div class="prev-hint" id="prev-hint"></div>
+        </div>
+        <input type="number" id="input-prev" class="input prev-input" step="0.5" min="0" max="24" inputmode="decimal">
+      </div>
+
       <div class="field-label" style="margin-top:14px">Horas trabajadas</div>
       <div class="hours-row">
         <button class="hstep" onclick="stepHours(-0.5)">−</button>
@@ -37,8 +45,27 @@
 
       <div class="chip-row" id="preset-chips"></div>
 
-      <div class="field-label" style="margin-top:14px">Nota (opcional)</div>
-      <textarea id="input-note" class="input" rows="2" placeholder="Ej: turno de tarde, cliente X…" enterkeyhint="done"></textarea>
+      <div class="calc-box" id="calc-box"></div>
+
+      <div class="rest-row" id="rest-row" style="display:none">
+        <div class="hint" id="rest-label"></div>
+        <div class="chip-row" id="rest-chips" style="margin-top:6px"></div>
+      </div>
+
+      <div class="field-label" style="margin-top:16px">Horas no trabajadas</div>
+      <div class="incid-grid" id="incid-grid"></div>
+
+      <div class="field-label" style="margin-top:14px">Motivo / observación</div>
+      <textarea id="input-note" class="input" rows="2" placeholder="Ej: enviado a casa por el jefe, fin de obra…" enterkeyhint="done"></textarea>
+
+      <div class="field-label" style="margin-top:14px">Prueba</div>
+      <input type="text" id="input-prueba" class="input" placeholder="Ej: Captura app" enterkeyhint="done">
+      <div class="chip-row">
+        <button type="button" class="chip chip-small" onclick="setPrueba('Captura app')">📱 Captura app</button>
+        <button type="button" class="chip chip-small" onclick="setPrueba('Parte de trabajo')">📝 Parte</button>
+        <button type="button" class="chip chip-small" onclick="setPrueba('Justificante')">📄 Justificante</button>
+        <button type="button" class="chip chip-small" onclick="setPrueba('')">✖︎ Ninguna</button>
+      </div>
 
       <button class="btn btn-primary" style="margin-top:16px" onclick="saveEntry()">💾 Guardar día</button>
       <button class="btn btn-secondary" style="margin-top:10px;display:none" id="cancel-edit-btn" onclick="resetForm()">Cancelar edición</button>
@@ -78,6 +105,8 @@
       Resumen
     </button>
   </nav>
+
+  <div id="toast" class="toast"></div>
 
 </div>
 <script src="app.js"></script>
